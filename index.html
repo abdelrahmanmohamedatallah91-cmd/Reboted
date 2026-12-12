@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#05060a">
+<title>REBOOTED</title>
+<link rel="stylesheet" href="main.css">
+</head>
+<body>
+<div id="root"></div>
+<script>
+  window.instinctFile = Object.freeze({
+    initialRoute: decodeURIComponent(location.hash.slice(1) || '/'),
+    route: function (path) {
+      if (typeof path === 'string' && path.startsWith('/') && !path.startsWith('//') && path.length <= 2048) {
+        history.replaceState(null, '', '#' + encodeURI(path));
+      }
+    },
+    asset: function (value) { return new URL(value, location.href).href; },
+    request: function () { return Promise.resolve({ status: 'unavailable' }); },
+    live: {
+      subscribe: function () { return function () {}; },
+      hold: function () {},
+      reveal: function () {}
+    }
+  });
+</script>
+<script src="main.js"></script>
+</body>
+</html>
